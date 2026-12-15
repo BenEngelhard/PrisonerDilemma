@@ -254,16 +254,16 @@ class HWConfGUI:
                 m2_rewards[key] = {'opening time': int(self.M2_rewards[key].opening_time.get()),
                                    'water volume': int(self.M2_rewards[key].water_volume.get())}
             cycle_bin = 50     # parameters for the reward correction system. hard coded for now
-            m1_cycle_correction = {'CC': [3, 6, 9, 12, 15, 18, 21, 24],
-                                   'CD': [3, 6, 9, 12, 15, 18, 21, 24],
-                                   'DC': [3, 6, 9, 12, 15, 18, 21, 24],
-                                   'DD': [3, 6, 9, 12, 15, 18, 21, 24],
-                                   'CN': [3, 6, 9, 12, 15, 18, 21, 24]}
-            m2_cycle_correction = {'CC': [3, 6, 9, 12, 15, 18, 21, 24],
-                                   'CD': [3, 6, 9, 12, 15, 18, 21, 24],
-                                   'DC': [3, 6, 9, 12, 15, 18, 21, 24],
-                                   'DD': [3, 6, 9, 12, 15, 18, 21, 24],
-                                   'CN': [3, 6, 9, 12, 15, 18, 21, 24]}
+            m1_cycle_correction = {'CC': [4,17, 15, 17,17, 20, 23, 20],
+                                   'CD': [0, 0, 0, 0, 0, 0, 0, 0],
+                                   'DC': [8, 8,8, 18, 15, 23, 25, 23],
+                                   'DD': [6, 18, 18, 12, 41, 29, 29, 29],
+                                   'CN': [0, 0, 0, 0, 0, 0, 0, 0]}
+            m2_cycle_correction = {'CC': [9, 9, 14, 14, 20, 14, 11, 23],
+                                   'CD': [0, 0, 0, 0, 0, 0,0, 0],
+                                   'DC': [16, 22, 24, 30, 28, 26, 28, 34],
+                                   'DD': [13, 27, 20, 20, 33, 10, 40, 27],
+                                   'CN': [0, 0, 0, 0, 0, 0, 0, 0]}
             sys_par = {
                  'version': '1.0',
                  'Com Port': self.comport_name.get(),
@@ -284,7 +284,7 @@ class HWConfGUI:
     @staticmethod
     def init_system_parameters():
         return {'version': '1.0',
-                'Com Port': 'COM11',
+                'Com Port': 'COM6',
                 'Heart Beat Channel': '4',
                 'M1 valves': {'Coo': 1,
                               'Cen': 1,
