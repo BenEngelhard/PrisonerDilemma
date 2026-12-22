@@ -28,7 +28,7 @@ class RewardManager:
         self.delivery_times = [{} for _ in range(len(channels))]
         for i in range(len(channels)):
             for key in channels[i]:
-                self.recipients[i][key] = ValveControl(int(channels[i][key]))
+                self.recipients[i][key] = ValveControl(int(channels[i][key]), True)
                 self.delivery_times[i][key] = time.time()
 
     def deliver_reward(self, mouse_id, scenario):
